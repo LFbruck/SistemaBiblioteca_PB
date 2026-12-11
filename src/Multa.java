@@ -1,5 +1,3 @@
-package src;
-
 public class Multa {
     private final Emprestimo emprestimo;
     private int diasAtraso;
@@ -41,8 +39,8 @@ public class Multa {
         this.paga = true;
     }
     @Override
-        public String toString() {
-            String status = paga ? "Paga" : "Pendente";
-            return String.format("Multa (%s): %d dias de atraso | Valor: %.2f",status, diasAtraso, valor);
-        }
+    public String toString() {
+        String status = paga ? "Paga" : "Pendente";
+        return String.format("Multa (%s): %d dias de atraso | Valor: %.2f",status, diasAtraso, valor);
+    }
 }

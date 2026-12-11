@@ -1,4 +1,3 @@
-package src;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -64,13 +63,14 @@ public class Livro {
         return buscarExemplarDisponivel() != null;
     }
 
-    public Exemplar buscarExempalrDisponivel(){
+    public Exemplar buscarExemplarDisponivel(){
         for(Exemplar exemplar : exemplares){
             if(exemplar.isDisponivel()){
                 return exemplar;
             }
-            return null;
+            
         }
+        return null;
     }
     @Override
     public String toString() {

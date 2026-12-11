@@ -1,5 +1,5 @@
-package src;
 import java.util.Scanner;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -29,7 +29,6 @@ public class Main{
             System.out.println("2 - Realizar Emprestimo");
             System.out.println("3 - Registrar uma devolução");
             System.out.println("4 - Registrar Reserva de um livro");
-            System.out.println("3 - Visualizar o resumo de membros,empresitmos e reservas...");
             System.out.println("0 - SAIR DO PROGRAMA");
             System.out.println("");
             
@@ -48,9 +47,56 @@ public class Main{
                         break;
 
                     case 2:
-                        System.out.println("opção em desenvolvimento, escolha outra opção:");
+                        Membro membroEmprestimo = membros.get(0);
+                        Exemplar exemplarLivre = livro.buscarExemplarDisponivel();
+                        
+                        if(exemplarLivre == null){
+                            throw new IllegalArgumentException("Nenhum exemplar disponivel para emprestimo");
+                        }
+
+                        Emprestimo novoEmprestimo = bibliotecario.realizarEmprestimo(membroEmprestimo, exemplarLivre);
+                        emprestimos.add(novoEmprestimo);
+                        System.out.println("Emprestimo verificado e realizado");
+                        System.out.println(novoEmprestimo);
+
                         break;
-                    
+                    case 3:
+                        if(emprestimos.isEmpty()){
+                            System.out.println("Sem emprestimos registrados ainda");
+                            break;
+                        }
+
+                        Emprestimo ultimo = emprestimos.get(emprestimos.size() - 1);
+                        if(!ultimo.isAtivo()){
+                            System.out.println("esse emprestimo ja foi devolvido");
+                            break;
+                        }
+                        System.out.print("Dias de atraso (0 se devolveu no prazo):");
+                        
+                        
+                        int diasAtraso = Integer.parseInt(scanner.nextLine().trim());
+                        LocalDate dataDev = diasAtraso > 0 ? ultimo.getDataPrevistaDevolucao().plusDays(diasAtraso): LocalDate.now();
+
+                        Multa multa = bibliotecario.realizarDevolucao(ultimo, dataDev);
+                        System.out.println("Devolução registrada em " + dataDev + ".");
+                        if (multa != null) {
+                            System.out.println(" multa: " + multa);
+                        } else {
+                            System.out.println("Devolução no prazo: sem multa");
+                        }
+                        break;
+
+                    case 4:
+                        Membro membroReserva = membros.get(0);
+
+                        Reserva reserva = bibliotecario.registrarReserva(membroReserva, livro);
+                        reservas.add(reserva);
+
+                        System.out.println("Reserva foi registrada com sucesso");
+                        System.out.println("Reserva " + reserva);
+                        break;
+
+
                     case 0:
                         System.out.println("Saindo do sistema.......");
                         break;
@@ -59,9 +105,13 @@ public class Main{
                         break;
                         
                 }
-
-
-
+            }catch (NumberFormatException e) {
+                System.out.println("Erro: digite um numero valido");
+            }
+            catch (IllegalArgumentException | IllegalStateException e) {
+                System.out.println("Alugma coisa deu errado!!!" + e.getMessage());
+            }
         }
+            scanner.close();
     }
 }

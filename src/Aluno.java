@@ -1,4 +1,3 @@
-package src;
 public class Aluno extends Membro{
 
     private String curso;
@@ -11,7 +10,7 @@ public class Aluno extends Membro{
     public String getCurso(){
         return curso;
     }
-    public void setCurso(){
+    public void setCurso(String curso){
         this.curso = curso;
     }
 

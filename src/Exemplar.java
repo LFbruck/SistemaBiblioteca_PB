@@ -1,4 +1,3 @@
-package src;
 
 public class Exemplar {
     private String codigoPatrimonio;
@@ -39,7 +38,7 @@ public class Exemplar {
         this.estadoConservacao = estadoConservacao.trim();
     }
 
-    public boolean isDipsonivel(){
+    public boolean isDisponivel(){
         return disponivel;
     }
     public Livro getLivro(){
@@ -55,7 +54,7 @@ public class Exemplar {
     }
     
     public void marcarComoDisponivel(){
-        this.disponivel = true;
+        this.disponivel = disponivel;
     }
 
     @Override

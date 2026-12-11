@@ -1,5 +1,3 @@
-package src;
-import java.lang.management.MemoryMXBean;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 
@@ -75,15 +73,16 @@ public class Emprestimo {
 
 
         this.dataDevolucao = dataDevolucao;
+        exemplar.marcarComoDisponivel();
+        membro.removerEmprestimo(this);
 
-        
+
         long diasAtraso = calcularDiasAtraso(dataDevolucao);
         if (diasAtraso > 0) {
             this.multa = new Multa(this, (int) diasAtraso);
         }
 
-        exemplar.marcarComoDisponivel();
-        membro.removerEmprestimo(this);
+        
     }
 
 }
