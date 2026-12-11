@@ -32,9 +32,9 @@ public class Livro {
     public String getAutor(){
         return autor;
     }
-    public void setAuotor(String autor){
+    public void setAutor(String autor){
         if(autor == null || autor.isBlank()){
-            throw new IllegalArgumentException("O autor nõa pode ser vazio nem nulo");
+            throw new IllegalArgumentException("O autor nao pode ser vazio nem nulo");
 
         }
         this.autor = autor.trim();
@@ -78,4 +78,4 @@ public class Livro {
                 titulo, autor, isbn, exemplares.size());
     }
 }
-}
+

@@ -54,7 +54,7 @@ public class Exemplar {
         this.disponivel = false;
     }
     
-    public void maracarComoDisponivel(){
+    public void marcarComoDisponivel(){
         this.disponivel = true;
     }
 
@@ -64,3 +64,4 @@ public class Exemplar {
         return String.format("[%s] %s - Conservação: %s (%s)",
                 codigoPatrimonio, livro.getTitulo(), estadoConservacao, status);
     }
+}
