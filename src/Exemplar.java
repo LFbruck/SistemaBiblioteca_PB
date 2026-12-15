@@ -54,7 +54,7 @@ public class Exemplar {
     }
     
     public void marcarComoDisponivel(){
-        this.disponivel = disponivel;
+        this.disponivel = true;
     }
 
     @Override

@@ -47,6 +47,8 @@ public class Bibliotecario {
             throw new IllegalArgumentException("membro e livro são obrigatorios para fazer reserva não podem ser nulos");
         }if (!membro.isCadastroValido()) {
             throw new IllegalStateException("Cadastro do membro invalido");
+        }if (livro.possuiExemplarDisponivel()) {
+            throw new IllegalStateException("Erro:Regra de negocio - So pode fazer reserva quando não tiver exemplar disponivel ");
         }
         return new Reserva(membro, livro);
     }
