@@ -47,7 +47,13 @@ public class Main{
                         break;
 
                     case 2:
-                        Membro membroEmprestimo = membros.get(0);
+                        System.out.println("Quem esta pegando o livro emprestado? (0-Aluno/1-Professor/2-Funcionario): ");
+                        int indiceMembro = Integer.parseInt(scanner.nextLine().trim());
+                        if (indiceMembro < 0 || indiceMembro >= membros.size()) {
+                            throw new IllegalArgumentException("Membro invalido! Escolha 0,1,2");
+                        }
+
+                        Membro membroEmprestimo = membros.get(indiceMembro);
                         Exemplar exemplarLivre = livro.buscarExemplarDisponivel();
                         
                         if(exemplarLivre == null){

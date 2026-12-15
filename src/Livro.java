@@ -22,7 +22,7 @@ public class Livro {
 
     public void setTitulo(String titulo){
         if(titulo == null || titulo.isBlank()){
-            throw new IllegalArgumentException("Titulo invalido, nõa pdoe ser vazio nem nulo");
+            throw new IllegalArgumentException("Titulo invalido, não pdoe ser vazio nem nulo");
         }
         this.titulo = titulo.trim();
 
